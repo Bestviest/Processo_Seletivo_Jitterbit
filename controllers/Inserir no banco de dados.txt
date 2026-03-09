@@ -1,0 +1,34 @@
+No PostgreSQL executar essa linha de comando PostgreSQL para executar o banco 
+
+CREATE TABLE "Order"(
+orderId VARCHAR PRIMARY KEY,
+value REAL,
+creationDate TIMESTAMP
+);
+
+CREATE TABLE Items(
+orderId VARCHAR REFERENCES "Order"(orderId),
+productId INTEGER,
+quantity INTEGER,
+price REAL
+);
+
+
+Quando for testar a API precisa inserir os comandos como foi informado no arquivo pdf do processo seletivo 
+
+POST
+http://localhost:3000/order
+
+
+{
+"numeroPedido":"v10089015vdb-01",
+"valorTotal":10000,
+"dataCriacao":"2023-07-19T12:24:11.5299601+00:00",
+"items":[
+{
+"idItem":"2434",
+"quantidadeItem":1,
+"valorItem":1000
+}
+]
+}
